@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #f5d33d;
+  --purple: #54218a;
+  --white: #fff9ff;
+  --muted: #c9b9d9;
+}
+
+body {
+  background: #080510;
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  opacity: .65;
+  animation: float 8s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-25px) rotate(20deg);
+  }
+}
+
+.slides {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 22px 100px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      #30104b 0%,
+      #160925 45%,
+      #080510 100%
+    );
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(45px);
+  transition:
+    opacity .5s ease,
+    transform .5s ease,
+    visibility .5s;
+  overflow-y: auto;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.slide h1,
+.slide h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+.slide h1 {
+  font-size: clamp(42px, 10vw, 70px);
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.slide h2 {
+  color: var(--gold);
+  font-size: clamp(30px, 7vw, 43px);
+  margin-bottom: 18px;
+}
+
+.slide p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 20px;
+}
+
+.main-heart {
+  font-size: 65px;
+  margin: 15px 0 25px;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.13);
+  }
+}
+
+/* КОНВЕРТ И ОТКРЫТКА */
+
+.envelope {
+  position: relative;
+  width: min(280px, 80vw);
+  height: 180px;
+  margin: 55px auto 65px;
+  background: #54218a;
+  border-radius: 8px;
+  cursor: pointer;
+  perspective: 800px;
+  box-shadow: 0 0 35px #54218a66;
+  isolation: isolate;
+}
+
+.letter {
+  position: absolute;
+  left: 8%;
+  bottom: 8px;
+  width: 84%;
+  height: 145px;
+  background: #fff7df;
+  color: #351c45;
+  padding: 18px 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.5;
+  opacity: 0;
+  z-index: 2;
+  border-radius: 2px;
+  transition:
+    transform .8s ease,
+    opacity .5s ease;
+}
+
+.letter.show {
+  opacity: 1;
+  transform: translateY(-95px);
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #7544a6;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform .7s ease;
+  z-index: 4;
+  backface-visibility: hidden;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+  background: #54218a;
+  clip-path: polygon(
+    0 0,
+    50% 48%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 65%;
+  transform: translate(-50%, -50%);
+  color: #f5d33d;
+  font-size: 35px;
+  z-index: 5;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+/* КАРТОЧКИ */
+
+.cards {
+  width: 100%;
+  max-width: 650px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.card {
+  background: #ffffff0b;
+  border: 1px solid #f5d33d33;
+  border-radius: 13px;
+  padding: 13px 10px;
+  text-align: left;
+  min-height: 65px;
+}
+
+.card strong {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.card span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.memory-list {
+  width: 100%;
+  max-width: 500px;
+  display: grid;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.memory {
+  border: 1px solid #f5d33d44;
+  background: #ffffff0b;
+  border-radius: 15px;
+  padding: 17px;
+}
+
+.memory .emoji {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.memory h3 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+.secret {
+  display: none;
+  margin-top: 20px;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  line-height: 1.5;
+  max-width: 500px;
+}
+
+.secret.show {
+  display: block;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ВОСЬМОЙ СЛАЙД — БОЛЬШОЕ СЕРДЦЕ */
+
+.big-heart {
+  position: relative;
+  width: min(340px, 90vw);
+  margin: 25px auto;
+  animation: heartGlow 3s ease-in-out infinite;
+}
+
+.big-heart svg {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 20px #a66bff66);
+}
+
+.heart-text {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 65%;
+  color: white;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@keyframes heartGlow {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+/* НАВИГАЦИЯ */
+
+.navigation {
+  position: fixed;
+  z-index: 10;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 14px 18px 22px;
+  background: linear-gradient(transparent, #080510 35%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress {
+  display: flex;
+  gap: 7px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #725c83;
+  transition: .3s;
+}
+
+.dot.active {
+  background: var(--gold);
+  width: 22px;
+  border-radius: 10px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.nav-btn {
+  flex: 1;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  padding: 12px 15px;
+  border-radius: 30px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-btn.next {
+  background: var(--gold);
+  color: #170d20;
+  font-weight: 600;
+}
+
+.nav-btn:active {
+  transform: scale(.96);
+}
+
+/* АДАПТАЦИЯ */
+
+@media (max-height: 700px) {
+  .slide {
+    padding-top: 18px;
+    padding-bottom: 90px;
+  }
+
+  .slide h2 {
+    margin-bottom: 10px;
+  }
+
+  .cards {
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .card {
+    padding: 9px;
+    min-height: 55px;
+  }
+
+  .memory-list {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .memory {
+    padding: 10px;
+  }
+
+  .envelope {
+    margin-top: 35px;
+    margin-bottom: 45px;
+  }
+
+  .big-heart {
+    width: min(290px, 80vw);
+    margin: 12px auto;
+  }
+
+  .heart-text {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 9px 7px;
+  }
+
+  .card span {
+    font-size: 10px;
+  }
+
+  .heart-text {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main class="slides">
+
+  <!-- СЛАЙД 1 -->
+  <section class="slide active">
+
+    <div class="eyebrow">I LOVE YOU</div>
+
+    <div class="main-heart">💛</div>
+
+    <h1>Это всё<br>для <span class="gold">тебя</span></h1><h1>моя кошечка)</h1>
+
+    <p>
+      Я хотел сделать для тебя кое-что особенное.
+      Небольшое место, в котором собраны мои мысли,
+      чувства и всё то, что я не всегда говорю вслух.
+    </p>
+
+    <p style="margin-top:25px; color:var(--gold);">
+      Листай дальше...
+    </p>
+
+  </section>
+
+  <!-- СЛАЙД 2 -->
+  <section class="slide">
+
+    <div class="eyebrow">01 — A LETTER FOR YOU</div>
+
+    <h2>Одно маленькое письмо</h2>
+
+    <p>Нажми на конверт, чтобы открыть его.</p>
+
+    <div class="envelope" id="envelope" onclick="toggleLetter()">
+
+      <div class="letter" id="letter">
+        Знай
+        <br>
+        Ты стала
+        очень важной частью
+        моей жизни. ❤️
+      </div>
+
+      <div class="flap"></div>
+      <div class="front"></div>
+      <div class="seal">♥</div>
+
+    </div>
+
+    <p id="envelopeHint">
+      Иногда самые простые слова значат больше всего.
+    </p>
+
+  </section>
+
+  <!-- СЛАЙД 3 -->
+  <section class="slide">
+
+    <div class="eyebrow">02 — OUR STORY</div>
+
+    <h2>Четыре месяца</h2>
+
+    <div class="main-heart">✨</div>
+
+    <p>
+      Кажется, прошло не так много времени,
+      но за эти месяцы ты успела стать
+      человеком, о котором я думаю каждый день.
+    </p>
+
+    <p style="margin-top:18px;">
+      Мне нравится наше общение, наши разговоры,
+      наши шутки и даже самые обычные моменты.
+    </p>
+
+    <p style="margin-top:18px; color:var(--gold);">
+      И я рад, что однажды мы познакомились.
+    </p>
+
+  </section>
+
+  <!-- СЛАЙД 4 -->
+  <section class="slide">
+
+    <div class="eyebrow">03 — TEN LITTLE THINGS</div>
+
+    <h2>10 вещей, которые мне нравятся в тебе</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <strong>01. Твоя улыбка</strong>
+        <span>Она способна сделать день лучше, даже если он был ужасный.</span>
+      </div>
+
+      <div class="card">
+        <strong>02. Твой характер</strong>
+        <span>В тебе есть что-то особенное.</span>
+      </div>
+
+      <div class="card">
+        <strong>03. Твой голос</strong>
+        <span>Слушая его я чувствую как тепло течёт по телу.</span>
+      </div>
+
+      <div class="card">
+        <strong>04. Твой смех</strong>
+        <span>Он всегда вызывает улыбку.</span>
+      </div>
+
+      <div class="card">
+        <strong>05. Твоя доброта</strong>
+        <span>Ты умеешь быть внимательной и заботливой.</span>
+      </div>
+
+      <div class="card">
+        <strong>06. Твоя искренность</strong>
+        <span>Мне нравится, что ты настоящая.</span>
+      </div>
+
+      <div class="card">
+        <strong>07. Наши разговоры</strong>
+        <span>С тобой всегда есть о чём поговорить.</span>
+      </div>
+
+      <div class="card">
+        <strong>08. Твоя забота</strong>
+        <span>Даже в мелочах она заметна.</span>
+      </div>
+
+      <div class="card">
+        <strong>09. Твоя необычность</strong>
+        <span>Ты не похожа на остальных, они обычный фон в нашем мире.</span>
+      </div>
+
+      <div class="card">
+        <strong>10. Просто ты</strong>
+        <span>Мне нравится, что ты есть, ты мне нравишься.</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- СЛАЙД 5 -->
+  <section class="slide">
+
+    <div class="eyebrow">04 — LITTLE MOMENTS</div>
+
+    <h2>Маленькие моменты</h2>
+
+    <p>Некоторые вещи хочется сохранить в памяти.</p>
+
+    <div class="memory-list">
+
+      <div class="memory">
+        <div class="emoji">💬</div>
+        <h3>Наши разговоры</h3>
+        <p>
+          Даже обычная переписка с тобой
+          может поднять настроение до небес.
+        </p>
+      </div>
+
+      <div class="memory">
+        <div class="emoji">🌙</div>
+        <h3>Поздние мысли</h3>
+        <p>
+          Иногда перед сном я вспоминаю
+          наши разговоры и чувствую не заменимые эмоции.
+        </p>
+      </div>
+
+      <div class="memory">
+        <div class="emoji">💛</div>
+        <h3>То, что между нами</h3>
+        <p>
+          Мне дорого то особенное общение,
+          которое у нас есть.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- СЛАЙД 6 -->
+  <section class="slide">
+
+    <div class="eyebrow">05 — THINGS YOU MAY NOT NOTICE</div>
+
+    <h2>То, чего ты можешь не замечать</h2>
+
+    <div class="memory-list">
+
+      <div class="memory">
+        <h3>Ты делаешь дни лучше</h3>
+        <p>
+          Иногда одного твоего сообщения
+          достаточно, чтобы настроение изменилось.
+        </p>
+      </div>
+
+      <div class="memory">
+        <h3>Ты важна</h3>
+        <p>
+          Я ценю тебя гораздо больше,
+          чем иногда получается показать.
+        </p>
+      </div>
+
+      <div class="memory">
+        <h3>Ты особенная</h3>
+        <p>
+          Не потому что идеальная,
+          а потому что ты - это ты, та кого я полюбил.
+        </p>
+      </div>
+
+<div class="memory">
+   <h3>Ты моя</h3>
+  <p>
+    Я хочу чтобы ты была только моя,
+    чтобы мы были только вдвоём, 
+    чтобы никто нам не мешал.
+  </p>
+</div>
+      
+    </div>
+
+  </section>
+
+  <!-- СЛАЙД 7 -->
+  <section class="slide">
+
+    <div class="eyebrow">06 — JUST FOR YOU</div>
+
+    <div class="main-heart">💛</div>
+
+    <h2>И напоследок...</h2>
+
+    <p>
+      Я не знаю, что будет дальше, но точно знаю,
+      что рад тому, что ты появилась в моей жизни.
+    </p>
+
+    <p style="margin-top:18px;">
+      Спасибо за твоё время, за наши разговоры,
+      за эмоции и за то, что ты остаёшься собой.
+    </p>
+
+    <p style="margin-top:18px; color:var(--gold);">
+      Ты действительно очень много для меня значишь.
+    </p>
+
+    <button
+      class="nav-btn next"
+      style="margin-top:25px; flex:none;"
+      onclick="showSecret()">
+      Открыть секрет 💌
+    </button>
+
+    <div class="secret" id="secret">
+      Если бы мне предложили снова пройти путь,
+      который привёл к нашему знакомству,
+      я бы выбрал его ещё раз. ❤️ Я надеюсь что мы
+      сможем всё пройти и всё таки встретимся)
+    </div>
+
+  </section>
+
+  <!-- СЛАЙД 8 — БОЛЬШОЕ СЕРДЦЕ -->
+  <section class="slide">
+
+    <div class="eyebrow">07 — FROM MY HEART</div>
+
+    <h2>Для тебя ❤️</h2>
+
+    <div class="big-heart">
+
+      <svg viewBox="0 0 300 270">
+        <defs>
+          <linearGradient
+            id="heartGradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%">
+
+            <stop offset="0%" stop-color="#a66bff"/>
+            <stop offset="50%" stop-color="#54218a"/>
+            <stop offset="100%" stop-color="#e84393"/>
+
+          </linearGradient>
+        </defs>
+
+        <path
+          d="M150 255
+          C125 230 15 155 15 85
+          C15 25 90 5 150 75
+          C210 5 285 25 285 85
+          C285 155 175 230 150 255Z"
+          fill="url(#heartGradient)"
+          stroke="#080510"
+          stroke-width="7"
+        />
+
+      </svg>
+
+      <div class="heart-text">
+        Ты стала важной частью моей жизни.
+        Я очень рад, что ты у меня есть. ❤️
+      </div>
+
+    </div>
+
+    <p>Это послание - от всего моего сердца.
+    Отныне и навсегда, оно теперь будет твоим 💜</p>
+
+  </section>
+
+</main>
+
+<!-- НАВИГАЦИЯ -->
+
+<div class="navigation">
+
+  <div class="progress" id="progress"></div>
+
+  <div class="nav-buttons">
+
+    <button
+      class="nav-btn"
+      id="prev"
+      onclick="changeSlide(-1)">
+      ← Назад
+    </button>
+
+    <button
+      class="nav-btn next"
+      id="next"
+      onclick="changeSlide(1)">
+      Далее →
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+const slides = document.querySelectorAll('.slide');
+
+const progress = document.getElementById('progress');
+const prevButton = document.getElementById('prev');
+const nextButton = document.getElementById('next');
+
+let currentSlide = 0;
+
+/* ИНДИКАТОРЫ СЛАЙДОВ */
+
+function createProgress() {
+  progress.innerHTML = '';
+
+  slides.forEach((slide, index) => {
+    const dot = document.createElement('div');
+
+    dot.className = 'dot';
+
+    if (index === currentSlide) {
+      dot.classList.add('active');
+    }
+
+    progress.appendChild(dot);
+  });
+}
+
+/* ОБНОВЛЕНИЕ СЛАЙДОВ */
+
+function updateSlides() {
+  slides.forEach((slide, index) => {
+    slide.classList.toggle(
+      'active',
+      index === currentSlide
+    );
+
+    slide.scrollTop = 0;
+  });
+
+  document.querySelectorAll('.dot').forEach((dot, index) => {
+    dot.classList.toggle(
+      'active',
+      index === currentSlide
+    );
+  });
+
+  prevButton.style.visibility =
+    currentSlide === 0 ? 'hidden' : 'visible';
+
+  nextButton.textContent =
+    currentSlide === slides.length - 1
+      ? 'В начало ↺'
+      : 'Далее →';
+}
+
+/* ПЕРЕКЛЮЧЕНИЕ СЛАЙДОВ */
+
+function changeSlide(direction) {
+  if (
+    currentSlide === slides.length - 1 &&
+    direction === 1
+  ) {
+    currentSlide = 0;
+  } else {
+    currentSlide += direction;
+  }
+
+  currentSlide = Math.max(
+    0,
+    Math.min(currentSlide, slides.length - 1)
+  );
+
+  updateSlides();
+}
+
+/* ОТКРЫТИЕ И ЗАКРЫТИЕ ОТКРЫТКИ */
+
+let letterBusy = false;
+
+function toggleLetter() {
+  if (letterBusy) return;
+
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+  const hint = document.getElementById('envelopeHint');
+
+  const isOpen = envelope.classList.contains('open');
+
+  letterBusy = true;
+
+  if (!isOpen) {
+    envelope.classList.add('open');
+
+    setTimeout(() => {
+      letter.classList.add('show');
+
+      hint.textContent =
+        'Нажми ещё раз, чтобы закрыть открытку. 💌';
+
+      letterBusy = false;
+    }, 350);
+
+  } else {
+    letter.classList.remove('show');
+
+    hint.textContent = 'Закрываем открытку...';
+
+    setTimeout(() => {
+      envelope.classList.remove('open');
+
+      hint.textContent =
+        'Открытка закрыта. Нажми, чтобы открыть снова. 💜';
+
+      letterBusy = false;
+    }, 650);
+  }
+}
+
+/* СЕКРЕТНОЕ СООБЩЕНИЕ */
+
+function showSecret() {
+  document.getElementById('secret').classList.toggle('show');
+}
+
+/* РАЗНООБРАЗНЫЕ ПЛАВАЮЩИЕ ЗНАЧКИ */
+
+const symbols = [
+  '💜', '💗', '💖', '💛', '🤍',
+  '🌸', '🌷', '🌹', '🌺', '🌼',
+  '🦋', '✨', '⭐', '🌙', '☁️',
+  '🎀', '💌', '🪽', '🍓', '♡',
+  '♥', '✧', '⋆', '🪻', '💫',
+  '🩷', '🪷', '🌟', '🕊️', '💕'
+];
+
+const stars = document.getElementById('stars');
+
+for (let i = 0; i < 45; i++) {
+  const star = document.createElement('div');
+
+  star.className = 'star';
+
+  star.textContent =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+
+  star.style.fontSize =
+    (12 + Math.random() * 15) + 'px';
+
+  star.style.animationDelay =
+    Math.random() * 8 + 's';
+
+  star.style.animationDuration =
+    (5 + Math.random() * 7) + 's';
+
+  stars.appendChild(star);
+}
+
+/* ПЕРЕЛИСТЫВАНИЕ СВАЙПОМ */
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener('touchstart', event => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+document.addEventListener('touchend', event => {
+  touchEndX = event.changedTouches[0].screenX;
+
+  const difference = touchStartX - touchEndX;
+
+  if (Math.abs(difference) > 70) {
+    changeSlide(difference > 0 ? 1 : -1);
+  }
+}, { passive: true });
+
+/* ПЕРЕКЛЮЧЕНИЕ КЛАВИШАМИ */
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') {
+    changeSlide(1);
+  }
+
+  if (event.key === 'ArrowLeft') {
+    changeSlide(-1);
+  }
+});
+
+/* ЗАПУСК */
+
+createProgress();
+updateSlides();
+
+</script>
+
+</body>
+</html>
